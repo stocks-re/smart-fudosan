@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スマート不動産 | 株式会社ストックス</title>
+  <meta name="description" content="スマート不動産は、効率化によりムダなコストを削減。賃貸仲介・売買・管理をスマートにサポートします。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #1a1a1a;
+      line-height: 1.8;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Utility ===== */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .section-sub {
+      text-align: center;
+      color: #0066cc;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .bg-gray { background: #f7f8fa; }
+
+    /* ===== Header ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #eee;
+      z-index: 100;
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0066cc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #0066cc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .header-nav { display: flex; gap: 28px; align-items: center; }
+    .header-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #555;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: #0066cc; }
+    .header-cta {
+      background: #0066cc;
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.85rem !important;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: #0052a3; }
+
+    /* Mobile menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #333;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: 140px;
+      padding-bottom: 100px;
+      text-align: center;
+      background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 100%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #e6f0ff;
+      color: #0066cc;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 span { color: #0066cc; }
+    .hero p {
+      font-size: 1.05rem;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.9;
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #0066cc; color: #fff; }
+    .btn-primary:hover { background: #0052a3; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,102,204,0.3); }
+    .btn-outline { background: #fff; color: #0066cc; border: 2px solid #0066cc; }
+    .btn-outline:hover { background: #f0f6ff; }
+
+    /* ===== Features ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: #e6f0ff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ===== Numbers ===== */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .number-item h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0066cc;
+      margin-bottom: 4px;
+    }
+    .number-item h3 span { font-size: 1rem; font-weight: 500; }
+    .number-item p { font-size: 0.9rem; color: #666; }
+
+    /* ===== Services ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #eee;
+      transition: box-shadow 0.3s;
+    }
+    .service-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .service-header {
+      padding: 28px 24px 20px;
+    }
+    .service-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .service-tag.main { background: #0066cc; color: #fff; }
+    .service-tag.sub { background: #e6f0ff; color: #0066cc; }
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 0.875rem;
+      color: #666;
+      line-height: 1.7;
+      padding: 0 24px 24px;
+    }
+
+    /* ===== Flow ===== */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .flow-step {
+      text-align: center;
+      position: relative;
+    }
+    .flow-number {
+      width: 48px;
+      height: 48px;
+      background: #0066cc;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0 auto 16px;
+    }
+    .flow-step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .flow-step p {
+      font-size: 0.825rem;
+      color: #666;
+      line-height: 1.6;
+    }
+    .flow-step::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      right: -14px;
+      width: 28px;
+      height: 2px;
+      background: #ccc;
+    }
+    .flow-step:last-child::after { display: none; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #0066cc 0%, #0047a3 100%);
+      color: #fff;
+      text-align: center;
+      padding: 72px 24px;
+    }
+    .cta h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cta p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+    .cta .btn-white {
+      background: #fff;
+      color: #0066cc;
+      padding: 14px 36px;
+      font-weight: 700;
+    }
+    .cta .btn-white:hover { background: #f0f6ff; transform: translateY(-1px); }
+
+    /* ===== Company ===== */
+    .company-table {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .company-table tr { border-bottom: 1px solid #eee; }
+    .company-table th,
+    .company-table td { padding: 16px 20px; text-align: left; font-size: 0.925rem; }
+    .company-table th {
+      font-weight: 600;
+      color: #555;
+      width: 140px;
+      white-space: nowrap;
+    }
+
+    /* ===== Contact ===== */
+    .contact-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 48px 40px;
+    }
+    .form-group { margin-bottom: 24px; }
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .form-group label .required {
+      background: #e53935;
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.925rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0066cc;
+      box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { text-align: center; margin-top: 32px; }
+    .form-submit .btn { min-width: 240px; justify-content: center; font-size: 1rem; }
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 16px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-brand .logo { color: #fff; margin-bottom: 12px; }
+    .footer-brand .logo-icon { background: #fff; color: #0066cc; }
+    .footer-brand p { font-size: 0.8rem; line-height: 1.7; }
+    .footer-links { display: flex; gap: 48px; }
+    .footer-links h4 { color: #fff; font-size: 0.85rem; margin-bottom: 12px; }
+    .footer-links a { display: block; font-size: 0.8rem; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1080px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid #333;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .header-nav { display: none; }
+      .hamburger { display: flex; }
+      .header-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 1px solid #eee;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+      .hero { padding-top: 120px; padding-bottom: 64px; }
+      .hero h1 { font-size: 1.75rem; }
+      .features-grid,
+      .numbers-grid,
+      .services-grid { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .flow-step::after { display: none; }
+      .footer-inner { flex-direction: column; }
+      .footer-links { flex-direction: column; gap: 24px; }
+      .contact-wrapper { padding: 32px 20px; }
+      .company-table th { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">S</div>
+        スマート不動産
+      </a>
+      <nav class="header-nav" id="nav">
+        <a href="#features">選ばれる理由</a>
+        <a href="#services">サービス</a>
+        <a href="#flow">ご利用の流れ</a>
+        <a href="#company">会社概要</a>
+        <a href="#contact" class="header-cta">お問い合わせ</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">効率化で実現するスマートな不動産サービス</div>
+      <h1>不動産のことは、<br><span>スマート</span>に解決。</h1>
+      <p>ムダなコストを徹底的に削減。<br>テクノロジーと効率化で、質の高い不動産サービスをよりお手頃に提供します。</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">無料で相談する</a>
+        <a href="#services" class="btn btn-outline">サービスを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section bg-gray" id="features">
+    <div class="container">
+      <p class="section-sub">Why Smart</p>
+      <h2 class="section-title">スマート不動産が選ばれる理由</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128176;</div>
+          <h3>ムダのない料金体系</h3>
+          <p>業務効率化により固定費を削減。その分をお客様への料金に還元しています。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>スピーディーな対応</h3>
+          <p>ITツールを活用し、物件提案からご契約までスムーズにサポートします。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128241;</div>
+          <h3>オンラインで完結</h3>
+          <p>来店不要。オンラインでのご相談・お手続きに対応。忙しい方にも最適です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128200;</div>
+          <h3>透明性のある情報提供</h3>
+          <p>費用の内訳や物件情報をクリアにご説明。安心してご判断いただけます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127919;</div>
+          <h3>的確な物件提案</h3>
+          <p>お客様のご要望を正確に把握し、条件に合った物件を厳選してご紹介します。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129309;</div>
+          <h3>契約後もサポート</h3>
+          <p>入居後のトラブルやご相談にも対応。長くお付き合いいただけるパートナーです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="section">
+    <div class="container">
+      <p class="section-sub">Numbers</p>
+      <h2 class="section-title">数字で見るスマート不動産</h2>
+      <div class="numbers-grid">
+        <div class="number-item">
+          <h3>最大50<span>%OFF</span></h3>
+          <p>仲介手数料の削減</p>
+        </div>
+        <div class="number-item">
+          <h3>最短1<span>日</span></h3>
+          <p>物件提案までのスピード</p>
+        </div>
+        <div class="number-item">
+          <h3>100<span>%</span></h3>
+          <p>オンライン対応率</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section bg-gray" id="services">
+    <div class="container">
+      <p class="section-sub">Services</p>
+      <h2 class="section-title">サービス一覧</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-header">
+            <span class="service-tag main">メインサービス</span>
+            <h3>賃貸仲介</h3>
+          </div>
+          <p>お部屋探しから契約までをスマートにサポート。効率化によるコスト削減で、仲介手数料をお安くご提供します。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-header">
+            <span class="service-tag sub">サブサービス</span>
+            <h3>売買仲介</h3>
+          </div>
+          <p>マイホームの購入から投資物件の売買まで、的確な市場分析をもとにお客様の資産形成をサポートします。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-header">
+            <span class="service-tag sub">サブサービス</span>
+            <h3>賃貸管理</h3>
+          </div>
+          <p>オーナー様の物件管理を効率的に代行。入居者対応から建物管理までトータルにお任せいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section class="section" id="flow">
+    <div class="container">
+      <p class="section-sub">Flow</p>
+      <h2 class="section-title">ご利用の流れ</h2>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-number">1</div>
+          <h3>お問い合わせ</h3>
+          <p>フォームまたはお電話でお気軽にご連絡ください。</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">2</div>
+          <h3>ヒアリング</h3>
+          <p>ご希望の条件を詳しくお伺いし、最適なプランをご提案します。</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">3</div>
+          <h3>物件ご提案</h3>
+          <p>条件に合った物件を厳選してご紹介。内見もサポートします。</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">4</div>
+          <h3>ご契約</h3>
+          <p>契約手続きもスマートに。オンライン対応も可能です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>まずはお気軽にご相談ください</h2>
+      <p>お部屋探し・売買・管理のお悩み、スマート不動産がスマートに解決します。</p>
+      <a href="#contact" class="btn btn-white">無料相談はこちら</a>
+    </div>
+  </section>
+
+  <!-- Company -->
+  <section class="section bg-gray" id="company">
+    <div class="container">
+      <p class="section-sub">Company</p>
+      <h2 class="section-title">会社概要</h2>
+      <table class="company-table">
+        <tr><th>会社名</th><td>株式会社ストックス</td></tr>
+        <tr><th>ブランド名</th><td>スマート不動産</td></tr>
+        <tr><th>所在地</th><td>〒101-0047<br>東京都千代田区内神田3-17-8 小山ビル503</td></tr>
+        <tr><th>事業内容</th><td>不動産賃貸仲介 / 不動産売買仲介 / 賃貸管理</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <p class="section-sub">Contact</p>
+      <h2 class="section-title">お問い合わせ</h2>
+      <div class="contact-wrapper">
+        <form id="contactForm">
+          <div class="form-group">
+            <label>お名前 <span class="required">必須</span></label>
+            <input type="text" name="name" required placeholder="例：山田 太郎">
+          </div>
+          <div class="form-group">
+            <label>メールアドレス <span class="required">必須</span></label>
+            <input type="email" name="email" required placeholder="例：info@example.com">
+          </div>
+          <div class="form-group">
+            <label>電話番号</label>
+            <input type="tel" name="tel" placeholder="例：090-1234-5678">
+          </div>
+          <div class="form-group">
+            <label>ご相談内容 <span class="required">必須</span></label>
+            <select name="category" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="賃貸">賃貸のお部屋探し</option>
+              <option value="売買">不動産の売買</option>
+              <option value="管理">賃貸管理のご相談</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>お問い合わせ内容 <span class="required">必須</span></label>
+            <textarea name="message" required placeholder="ご希望のエリアや条件など、お気軽にご記入ください。"></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">送信する</button>
+          </div>
+          <p class="form-note">通常1営業日以内にご返信いたします。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">S</div>
+          スマート不動産
+        </div>
+        <p>株式会社ストックス<br>東京都千代田区内神田3-17-8 小山ビル503</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <a href="#services">賃貸仲介</a>
+          <a href="#services">売買仲介</a>
+          <a href="#services">賃貸管理</a>
+        </div>
+        <div>
+          <h4>情報</h4>
+          <a href="#features">選ばれる理由</a>
+          <a href="#flow">ご利用の流れ</a>
+          <a href="#company">会社概要</a>
+          <a href="#contact">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 株式会社ストックス All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+    // Close menu on link click
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => nav.classList.remove('open'));
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('お問い合わせありがとうございます。\n内容を確認の上、担当者よりご連絡いたします。');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
